@@ -94,7 +94,7 @@ units/dockerhub/docker-auth.json:
 sitniks.key: sitniks.ini
 	openssl genpkey -out sitniks.key -algorithm RSA \
 	  -pkeyopt rsa_keygen_bits:4096 -pkeyopt rsa_keygen_pubexp:65537
-	openssl req -new -key sitniks.key -extensions v3_ca -batch -out sitniks.csr \
+	openssl req -new -key sitniks.key -batch -out sitniks.csr \
 	  -utf8 -subj $(ssl_ca)
 	openssl x509 -req -sha256 -days 1461 -in sitniks.csr -signkey sitniks.key \
 	  -extfile sitniks.ini -out sitniks.crt
