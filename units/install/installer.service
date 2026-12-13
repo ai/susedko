@@ -8,8 +8,9 @@ ConditionPathExists=!/var/lib/%N.stamp
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/bin/sh -c '/usr/bin/rpm-ostree install -y --apply-live --allow-inactive https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %%fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %%fedora).noarch.rpm'
-ExecStart=/usr/bin/rpm-ostree install -y --apply-live --allow-inactive avahi avahi-tools bluez borgbackup ffmpeg micro intel-media-driver nss-mdns ripgrep bat
+ExecStart=/bin/sh -c '/usr/bin/rpm-ostree install -y --idempotent --apply-live --allow-inactive https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %%fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %%fedora).noarch.rpm'
+ExecStart=/bin/sh -c 'cp /usr/share/dnf5/repos.d/rpmfusion-*.repo /etc/yum.repos.d/'
+ExecStart=/usr/bin/rpm-ostree install -y --idempotent --apply-live --allow-inactive avahi avahi-tools bluez borgbackup ffmpeg micro intel-media-driver nss-mdns ripgrep bat
 ExecStart=systemctl enable avahi-daemon
 ExecStart=usermod -aG render media
 ExecStart=usermod -aG video media
