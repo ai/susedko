@@ -92,7 +92,9 @@ function generateService(file, input, uids, userLevel) {
     }
     for (let key in yml.podman.env ?? {}) {
       let value = yml.podman.env[key]
-      if (typeof value === 'string') {
+      if (value === null) {
+        run += runLine(`-e ${key}`)
+      } else if (typeof value === 'string') {
         run += runLine(`-e ${key}="${yml.podman.env[key]}"`)
       } else {
         run += runLine(`-e ${key}=${yml.podman.env[key]}`)

@@ -16,7 +16,7 @@ podman:
     PUID: 0
     PGID: 0
     USER: ai
-    PASS: ${PASSWORD}
+    PASS:
   security:
     - label=disable
   volumes:
